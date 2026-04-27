@@ -9,7 +9,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.static(path.join(__dirname)));
 
 // 1순위 모델 → 503 과부하 시 2순위로 자동 폴백
-const GEMINI_MODELS = ['gemini-2.0-flash', 'gemini-1.5-flash'];
+const GEMINI_MODELS = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
 const GEMINI_BASE = (model) =>
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
