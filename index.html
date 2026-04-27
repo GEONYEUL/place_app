@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMPTY LAB CAFE INSIGHT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F5F4F2;
+            color: #1C1917;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D6D3D1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A8A29E; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .sidebar { background: linear-gradient(180deg, #161210 0%, #0D0B09 100%); }
+
+        .nav-item {
+            display: flex; align-items: center; gap: 12px; width: 100%;
+            padding: 12px 20px; font-size: 14px; font-weight: 500;
+            transition: all 0.15s ease; border-left: 3px solid transparent;
+            cursor: pointer; text-align: left;
+        }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(245,158,11,0.12) 0%, transparent 100%);
+            color: #FCD34D; font-weight: 700; border-left-color: #F59E0B;
+        }
+        .nav-item.inactive { color: #78716C; }
+        .nav-item.inactive:hover { background: rgba(255,255,255,0.04); color: #D6D3D1; border-left-color: rgba(255,255,255,0.1); }
+
+        .card {
+            background: white; border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 8px rgba(0,0,0,0.03);
+        }
+        .card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-lift:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+        .btn-amber {
+            background: linear-gradient(135deg, #F59E0B, #D97706); color: white;
+            font-weight: 700; border-radius: 12px; padding: 14px 20px;
+            transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(217,119,6,0.25);
+            border: none; cursor: pointer; width: 100%; font-size: 15px; display: block;
+        }
+        .btn-amber:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(217,119,6,0.35); transform: translateY(-1px); }
+        .btn-amber:active:not(:disabled) { transform: translateY(0); }
+        .btn-amber:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .btn-indigo {
+            background: linear-gradient(135deg, #6366F1, #4F46E5); color: white;
+            font-weight: 700; border-radius: 12px; padding: 12px 20px;
+            transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(99,102,241,0.25);
+            border: none; cursor: pointer; width: 100%; font-size: 14px; display: block;
+        }
+        .btn-indigo:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(99,102,241,0.35); transform: translateY(-1px); }
+        .btn-indigo:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .btn-amber-sm {
+            background: linear-gradient(135deg, #F59E0B, #D97706); color: white;
+            font-weight: 700; border-radius: 12px; padding: 12px 20px;
+            transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(217,119,6,0.25);
+            border: none; cursor: pointer; width: 100%; font-size: 14px; display: block;
+        }
+        .btn-amber-sm:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(217,119,6,0.35); transform: translateY(-1px); }
+        .btn-amber-sm:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #F43F5E, #E11D48); color: white;
+            font-weight: 700; border-radius: 12px; padding: 12px 20px;
+            transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(225,29,72,0.25);
+            border: none; cursor: pointer; width: 100%; font-size: 14px; display: block;
+        }
+        .btn-rose:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(225,29,72,0.35); transform: translateY(-1px); }
+        .btn-rose:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .zone-pill {
+            padding: 8px 18px; border-radius: 999px; font-size: 13px;
+            font-weight: 600; border: 1.5px solid; transition: all 0.15s ease; cursor: pointer;
+        }
+        .zone-pill.active { background: #D97706; color: white; border-color: #B45309; box-shadow: 0 2px 10px rgba(217,119,6,0.3); }
+        .zone-pill.inactive { background: white; color: #57534E; border-color: #E7E5E4; }
+        .zone-pill.inactive:hover { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+
+        .field {
+            background: #FAFAF9; border: 1.5px solid #E7E5E4; border-radius: 10px;
+            padding: 11px 14px; font-size: 14px; width: 100%; outline: none;
+            transition: all 0.15s ease; font-family: inherit; color: #1C1917;
+        }
+        .field:focus { border-color: #F59E0B; background: white; box-shadow: 0 0 0 3px rgba(245,158,11,0.1); }
+        .field::placeholder { color: #A8A29E; }
+
+        .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+        .badge-amber { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+        .badge-emerald { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+        .badge-indigo { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+        .badge-rose { background: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3; }
+
+        .spinner {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2.5px solid rgba(255,255,255,0.4); border-radius: 50%;
+            border-top-color: white; animation: spin 0.7s linear infinite;
+            vertical-align: middle; margin-right: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .fade-in { animation: fadeIn 0.35s ease-out both; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .chat-user-bubble {
+            background: linear-gradient(135deg, #F59E0B, #D97706); color: white;
+            border-radius: 18px 18px 4px 18px; max-width: 78%; margin-left: auto;
+            padding: 12px 16px; font-size: 14px; line-height: 1.65;
+            box-shadow: 0 2px 8px rgba(217,119,6,0.2);
+        }
+        .chat-ai-bubble {
+            background: white; border: 1px solid #E7E5E4; color: #1C1917;
+            border-radius: 18px 18px 18px 4px; max-width: 82%;
+            padding: 14px 18px; font-size: 14px; line-height: 1.75;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .chat-ai-bubble strong { font-weight: 700; }
+        .chat-ai-bubble p { margin: 0 0 8px; }
+        .chat-ai-bubble p:last-child { margin-bottom: 0; }
+
+        .typing-dot {
+            width: 7px; height: 7px; border-radius: 50%; background: #A8A29E;
+            display: inline-block; animation: typingBounce 1.2s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+        @keyframes typingBounce { 0%,80%,100% { transform: translateY(0); opacity:0.6; } 40% { transform: translateY(-6px); opacity:1; } }
+
+        .output-block { border-radius: 12px; overflow: hidden; border: 1.5px solid; }
+        .section-title { font-size: 28px; font-weight: 800; color: #1C1917; letter-spacing: -0.03em; line-height: 1.2; }
+        @media (min-width: 768px) { .section-title { font-size: 34px; } }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden">
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar w-64 flex-shrink-0 flex-col h-full shadow-2xl z-20 hidden md:flex">
+    <div class="p-6 border-b border-stone-800/60">
+        <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center text-xs font-black text-white shadow-md">EL</div>
+            <div>
+                <p class="text-xs font-semibold text-stone-400 leading-none">EMPTY LAB</p>
+                <p class="text-sm font-black text-amber-400 leading-tight">CAFE INSIGHT</p>
+            </div>
+        </div>
+        <p class="text-xs text-stone-500 leading-relaxed">F&B 전문가 상권 맞춤 솔루션<br>네이버 플레이스 특화 마케팅 도구</p>
+    </div>
+
+    <div class="flex-1 overflow-y-auto no-scrollbar py-3">
+        <p class="text-xs font-bold text-stone-600 px-5 pt-3 pb-2 uppercase tracking-wider">메인 도구</p>
+        <button onclick="switchTab('generator')" id="nav-generator" class="nav-item active">
+            <span class="text-base">🏪</span><span>플레이스 자동 설정</span>
+        </button>
+        <button onclick="switchTab('strategy')" id="nav-strategy" class="nav-item inactive">
+            <span class="text-base">🎯</span><span>전문가 상권 전략</span>
+        </button>
+        <button onclick="switchTab('ai-tools')" id="nav-ai-tools" class="nav-item inactive">
+            <span class="text-base">✨</span><span>마케팅 멘트 생성기</span>
+        </button>
+        <p class="text-xs font-bold text-stone-600 px-5 pt-5 pb-2 uppercase tracking-wider">관리 & AI</p>
+        <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-item inactive">
+            <span class="text-base">☑️</span><span>필수 점검 리스트</span>
+        </button>
+        <button onclick="switchTab('chat')" id="nav-chat" class="nav-item inactive">
+            <span class="text-base">💬</span><span>AI 전문가 상담</span>
+            <span class="ml-auto text-xs bg-amber-500/20 text-amber-400 font-bold px-1.5 py-0.5 rounded-full">NEW</span>
+        </button>
+    </div>
+
+    <div class="p-4 border-t border-stone-800/60">
+        <div class="bg-stone-800/50 rounded-xl p-4">
+            <p class="text-xs text-stone-400 leading-relaxed italic">"상권의 타겟을 정확히 찌르는<br>전문가 수준의 인사이트."</p>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile top bar -->
+<div class="md:hidden fixed top-0 left-0 right-0 z-30 bg-stone-950 px-4 py-3 flex items-center justify-between shadow-lg">
+    <div class="flex items-center gap-2">
+        <div class="w-7 h-7 bg-amber-500 rounded-md flex items-center justify-center text-xs font-black text-white">EL</div>
+        <span class="text-amber-400 font-black text-sm">CAFE INSIGHT</span>
+    </div>
+    <button id="mobileMenuBtn" class="text-stone-300 text-2xl">☰</button>
+</div>
+
+<div id="mobileOverlay" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden" onclick="closeMobileMenu()"></div>
+<div id="mobileSidebar" class="sidebar fixed left-0 top-0 bottom-0 w-72 z-50 shadow-2xl translate-x-[-100%] transition-transform duration-300 flex flex-col md:hidden">
+    <div class="p-5 border-b border-stone-800/60 flex items-center justify-between pt-14">
+        <p class="text-base font-black text-amber-400">CAFE INSIGHT</p>
+        <button onclick="closeMobileMenu()" class="text-stone-400 text-2xl leading-none">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto py-3">
+        <button onclick="switchTab('generator')" id="m-nav-generator" class="nav-item active">🏪 <span>플레이스 자동 설정</span></button>
+        <button onclick="switchTab('strategy')" id="m-nav-strategy" class="nav-item inactive">🎯 <span>전문가 상권 전략</span></button>
+        <button onclick="switchTab('ai-tools')" id="m-nav-ai-tools" class="nav-item inactive">✨ <span>마케팅 멘트 생성기</span></button>
+        <button onclick="switchTab('checklist')" id="m-nav-checklist" class="nav-item inactive">☑️ <span>필수 점검 리스트</span></button>
+        <button onclick="switchTab('chat')" id="m-nav-chat" class="nav-item inactive">💬 <span>AI 전문가 상담 (NEW)</span></button>
+    </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<main id="mainContent" class="flex-1 overflow-y-auto bg-[#F5F4F2] pt-14 md:pt-0">
+
+<!-- VIEW 1: GENERATOR -->
+<div id="view-generator" class="max-w-5xl mx-auto p-5 md:p-8 space-y-6 fade-in">
+    <header>
+        <span class="badge badge-amber mb-3">STEP 1 · AUTO SETUP</span>
+        <h2 class="section-title mb-3">전문가의 카피라이팅,<br><span class="text-amber-600">클릭 한 번에.</span></h2>
+        <p class="text-stone-500 text-base leading-relaxed max-w-2xl">매장 정보를 입력하면 F&B 마케팅 전문 AI가 최신 네이버 로직과 상권 타겟 심리를 분석하여, 플레이스에 바로 복사/붙여넣기 할 수 있는 매력적인 결과물을 도출합니다.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5">
+            <div class="card p-6">
+                <h3 class="font-bold text-stone-800 mb-5 text-sm uppercase tracking-wide text-stone-500">매장 기본 정보 입력</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1.5">상호명 <span class="text-rose-400">*</span></label>
+                        <input type="text" id="genName" class="field" placeholder="예: OOO커피">
+                        <p class="text-xs text-rose-500 mt-1.5">※ 사업자등록증·간판과 100% 동일하게 입력 (검색 노출 핵심)</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1.5">지역 및 세부 동네 <span class="text-rose-400">*</span></label>
+                        <input type="text" id="genRegion" class="field" placeholder="예: 서울 강남구 역삼동">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1.5">매장 입지 상권</label>
+                        <select id="genZone" class="field">
+                            <option value="오피스 상권 (직장인 타깃)">🏢 오피스 상권</option>
+                            <option value="주거/아파트 상권 (동네 주민 타깃)">🏡 주거/아파트 상권</option>
+                            <option value="핫플/상업지구 (2030 데이트 타깃)">✨ 핫플/상업지구</option>
+                            <option value="드라이브/외곽 상권 (주말 드라이브 타깃)">🌿 드라이브/외곽 상권</option>
+                            <option value="관광지 상권 (여행객 타깃)">🗺️ 관광지 상권</option>
+                            <option value="대학/역세권 상권 (학생/카공족 타깃)">🎓 대학/역세권 상권</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1.5">핵심 무기 (특징 2~3개) <span class="text-rose-400">*</span></label>
+                        <textarea id="genFeatures" rows="3" class="field resize-none" placeholder="예: 매일 굽는 수제 스콘, 30대 주차 가능, 유기농 원두 사용 등"></textarea>
+                    </div>
+                    <button onclick="generatePlaceSetup()" id="genBtn" class="btn-amber">
+                        🔮 전문가 수준 세팅값 도출
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7">
+            <div id="genInitialState" class="card h-full min-h-[420px] flex flex-col items-center justify-center p-8 text-center bg-stone-50 border-2 border-dashed border-stone-200">
+                <div class="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center text-3xl mb-4">🪄</div>
+                <h3 class="font-bold text-stone-700 mb-2 text-base">정보를 입력하고 버튼을 눌러주세요</h3>
+                <p class="text-sm text-stone-500 leading-relaxed">네이버 플레이스에 바로 복사/붙여넣기 할 수 있는<br><strong class="text-stone-600">대표 키워드 5개</strong>와 <strong class="text-stone-600">고객의 지갑을 여는 전문 카피</strong>를 만들어 드립니다.</p>
+            </div>
+
+            <div id="genResultArea" class="hidden space-y-4 fade-in">
+                <div class="card overflow-hidden">
+                    <div class="bg-stone-50 border-b border-stone-100 px-4 py-3 flex items-center justify-between">
+                        <span class="font-bold text-stone-700 text-sm">1. 상체명 (수정 금지)</span>
+                        <button onclick="copyElementText('resName')" class="text-xs font-bold text-amber-600 bg-amber-50 hover:bg-amber-100 px-3 py-1 rounded-lg transition-colors">복사</button>
+                    </div>
+                    <div class="p-4">
+                        <p id="resName" class="text-xl font-black text-stone-900"></p>
+                        <p class="text-xs text-rose-500 mt-2">※ 네이버 정책상 간판/사업자등록증과 100% 동일해야 패널티가 없습니다.</p>
+                    </div>
+                </div>
+
+                <div class="card overflow-hidden">
+                    <div class="bg-stone-50 border-b border-stone-100 px-4 py-3 flex items-center justify-between">
+                        <span class="font-bold text-stone-700 text-sm">2. 대표 키워드 5개 (검색 노출 핵심)</span>
+                        <button onclick="copyElementText('resKeywords')" class="text-xs font-bold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-lg transition-colors">복사</button>
+                    </div>
+                    <div class="p-4">
+                        <p id="resKeywords" class="font-bold text-emerald-700 tracking-wide text-base"></p>
+                        <p class="text-xs text-stone-500 mt-2">※ 플레이스 관리 → 기본정보 → '대표키워드' 란에 쉼표로 구분하여 그대로 넣으세요.</p>
+                    </div>
+                </div>
+
+                <div class="card overflow-hidden border-t-4 border-amber-400">
+                    <div class="bg-stone-50 border-b border-stone-100 px-4 py-3 flex items-center justify-between">
+                        <span class="font-bold text-stone-700 text-sm">3. 매장 상세 소개글 (F&B 전문 카피)</span>
+                        <button onclick="copyElementText('resIntro')" class="text-xs font-bold text-amber-600 bg-amber-50 hover:bg-amber-100 px-3 py-1 rounded-lg transition-colors">복사</button>
+                    </div>
+                    <div class="p-4">
+                        <p id="resIntro" class="text-sm text-stone-700 leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+                </div>
+
+                <div class="bg-stone-900 rounded-2xl p-5 text-white">
+                    <h4 class="font-bold text-amber-400 text-sm mb-2 flex items-center gap-2">💡 F&B 컨설턴트의 핵심 조언</h4>
+                    <p id="resAdvice" class="text-sm text-stone-300 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW 2: STRATEGY -->
+<div id="view-strategy" class="max-w-7xl mx-auto p-5 md:p-8 space-y-6 hidden fade-in">
+    <header>
+        <span class="badge badge-emerald mb-3">2026 EXPERT TRENDS</span>
+        <h2 class="section-title mb-3">전문가 상권 전략 매트릭스</h2>
+        <p class="text-stone-500 text-base leading-relaxed max-w-3xl">단순한 팁을 넘어 온/오프라인을 장악하는 옴니채널 마케팅 전략입니다. 상권별 최적화된 네이버 플레이스(SEO) 운영과 오프라인 프로모션 기법을 확인하세요.</p>
+    </header>
+
+    <div class="flex flex-wrap gap-2 pb-4 border-b border-stone-200">
+        <button id="btn-office" onclick="loadZoneData('office')" class="zone-pill active">🏢 오피스 상권</button>
+        <button id="btn-residential" onclick="loadZoneData('residential')" class="zone-pill inactive">🏡 주거(아파트) 상권</button>
+        <button id="btn-hotplace" onclick="loadZoneData('hotplace')" class="zone-pill inactive">✨ 핫플(상업지구)</button>
+        <button id="btn-drive" onclick="loadZoneData('drive')" class="zone-pill inactive">🌿 드라이브/외곽</button>
+        <button id="btn-tourist" onclick="loadZoneData('tourist')" class="zone-pill inactive">🗺️ 관광지 상권</button>
+        <button id="btn-university" onclick="loadZoneData('university')" class="zone-pill inactive">🎓 대학/역세권</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-3 space-y-4">
+            <div class="bg-stone-900 rounded-2xl p-5 text-white">
+                <h3 id="z-title" class="text-xl font-black text-amber-400 mb-4 pb-3 border-b border-stone-700"></h3>
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-stone-500 block mb-1.5">🎯 코어 타깃</span>
+                        <p id="z-target" class="text-stone-200 text-sm leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-stone-500 block mb-1.5">📊 트래픽 패턴</span>
+                        <p id="z-pattern" class="text-stone-200 text-sm leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-5">
+                <h4 class="text-xs font-bold text-stone-500 mb-3">🔥 핵심 트렌드 키워드</h4>
+                <div id="z-keywords" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-9 space-y-5">
+            <div class="card overflow-hidden">
+                <div class="bg-stone-50 border-b border-stone-100 px-5 py-3.5 font-bold text-stone-800 flex items-center gap-2 text-sm">
+                    🏪 매장 운영 & 공간 전략
+                </div>
+                <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4" id="z-operation"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="card overflow-hidden flex flex-col">
+                    <div class="bg-indigo-50 border-b border-indigo-100 px-5 py-3.5 font-bold text-indigo-900 flex items-center gap-2 text-sm">
+                        📱 온라인 & 네이버 플레이스 전략
+                    </div>
+                    <div class="p-5 space-y-3 flex-1" id="z-marketing-online"></div>
+                </div>
+                <div class="card overflow-hidden flex flex-col">
+                    <div class="bg-emerald-50 border-b border-emerald-100 px-5 py-3.5 font-bold text-emerald-900 flex items-center gap-2 text-sm">
+                        🤝 오프라인 & 로컬 프로모션
+                    </div>
+                    <div class="p-5 space-y-3 flex-1" id="z-marketing-offline"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW 3: AI TOOLS -->
+<div id="view-ai-tools" class="max-w-5xl mx-auto p-5 md:p-8 space-y-6 hidden fade-in">
+    <header>
+        <span class="badge badge-indigo mb-3">AI WORKSPACE</span>
+        <h2 class="section-title mb-3">F&B 전문 마케팅 멘트 생성기</h2>
+        <p class="text-stone-500 text-base leading-relaxed max-w-2xl">상권을 선택하면 F&B 마케팅 전문 AI가 해당 상권 타겟의 심리를 꿰뚫어 보는 흡인력 있는 카피를 즉시 생성해 드립니다.</p>
+    </header>
+
+    <div class="card p-5 flex flex-col md:flex-row items-start md:items-center gap-4">
+        <label class="font-bold text-stone-700 whitespace-nowrap text-sm">📍 해당 매장 상권 :</label>
+        <select id="aiZoneSelect" class="field md:w-72">
+            <option value="오피스 상권 (직장인 타깃, 카페인과 속도 강조)">🏢 오피스 상권</option>
+            <option value="주거/아파트 상권 (가족 단위, 단골, 여유로운 시간 강조)">🏡 주거(아파트) 상권</option>
+            <option value="핫플/상업지구 (2030 여성, 사진/감성/비주얼 중시)">✨ 핫플(상업지구)</option>
+            <option value="드라이브/외곽 상권 (주말 드라이브, 힐링/자연 강조)">🌿 드라이브/외곽 상권</option>
+            <option value="관광지 상권 (여행객, 지역 명물, 특별한 경험 강조)">🗺️ 관광지 상권</option>
+            <option value="대학/역세권 상권 (카공족, 긴 체류시간 강조)">🎓 대학/역세권 상권</option>
+        </select>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card p-6 flex flex-col border-t-4 border-indigo-500">
+            <h3 class="text-base font-bold text-stone-800 mb-1.5">💬 CRM 고단한 리뷰 답글 생성</h3>
+            <p class="text-xs text-stone-500 mb-4 leading-relaxed">고객을 단골로 락인(Lock-in)시키는 전문가 수준의 구이체 답글을 2줄로 생성합니다.</p>
+            <textarea id="reviewInput" rows="3" class="field resize-none mb-4" placeholder="고객 리뷰 붙여넣기..."></textarea>
+            <button onclick="generateAI('review')" id="reviewBtn" class="btn-indigo mt-auto">✨ 상권 맞춤 리뷰 답글 생성</button>
+            <div id="reviewOutputBox" class="hidden mt-4 output-block border-indigo-200">
+                <div class="bg-indigo-50 text-xs px-4 py-2 border-b border-indigo-100 flex justify-between">
+                    <span class="font-bold text-indigo-700">생성 완료</span>
+                    <button onclick="copyElementText('reviewOutput')" class="text-indigo-600 font-bold hover:underline">복사</button>
+                </div>
+                <div id="reviewOutput" class="p-4 text-sm font-medium leading-relaxed text-stone-800 whitespace-pre-wrap"></div>
+            </div>
+        </div>
+
+        <div class="card p-6 flex flex-col border-t-4 border-amber-400">
+            <h3 class="text-base font-bold text-stone-800 mb-1.5">📢 방문 유도 소식글 / 해시태그</h3>
+            <p class="text-xs text-stone-500 mb-4 leading-relaxed">전문 브랜드 마케터가 기획한 것처럼 세련된 핫팅 멘트와 최적화 해시태그를 뽑아드립니다.</p>
+            <textarea id="newsInput" rows="3" class="field resize-none mb-4" placeholder="전달할 내용 (예: 구운과자 신규 라인 추가)"></textarea>
+            <button onclick="generateAI('news')" id="newsBtn" class="btn-amber-sm mt-auto">✨ 세련된 마케팅 소식글 생성</button>
+            <div id="newsOutputBox" class="hidden mt-4 output-block border-amber-200">
+                <div class="bg-amber-50 text-xs px-4 py-2 border-b border-amber-100 flex justify-between">
+                    <span class="font-bold text-amber-700">생성 완료</span>
+                    <button onclick="copyElementText('newsOutput')" class="text-amber-600 font-bold hover:underline">복사</button>
+                </div>
+                <div id="newsOutput" class="p-4 text-sm font-medium leading-relaxed text-stone-800 whitespace-pre-wrap"></div>
+            </div>
+        </div>
+
+        <div class="card p-6 flex flex-col md:col-span-2 border-t-4 border-rose-400">
+            <h3 class="text-base font-bold text-stone-800 mb-1.5">☕ 플레이스 메뉴 설명 (50자 핫팅)</h3>
+            <p class="text-xs text-stone-500 mb-4 leading-relaxed">메뉴 이름과 재료를 적어주시면, <strong class="text-rose-600">식욕 자극 지식과 마케팅 포인트를 더해 50자 이내의 강렬한 멘트</strong>로 바꿔드립니다.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                <input type="text" id="menuNameInput" class="field" placeholder="메뉴명 (예: 시그니처 크림라떼)">
+                <div class="md:col-span-2">
+                    <input type="text" id="menuDetailInput" class="field" placeholder="특징/재료 (예: 아티산 에스프레소 2샷, 묵직한 바닐라)">
+                </div>
+            </div>
+            <button onclick="generateAI('menu')" id="menuBtn" class="btn-rose">✨ 전문가 수준 메뉴 설명 생성 (50자)</button>
+            <div id="menuOutputBox" class="hidden mt-4 output-block border-rose-200">
+                <div class="bg-rose-50 text-xs px-4 py-2 border-b border-rose-100 flex justify-between">
+                    <span class="font-bold text-rose-700">생성 완료 (메뉴판 복사용)</span>
+                    <button onclick="copyElementText('menuOutput')" class="text-rose-600 font-bold hover:underline">복사</button>
+                </div>
+                <div id="menuOutput" class="p-4 text-sm font-medium leading-relaxed text-stone-800 whitespace-pre-wrap"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW 4: CHECKLIST -->
+<div id="view-checklist" class="max-w-3xl mx-auto p-5 md:p-8 space-y-6 hidden fade-in">
+    <header>
+        <span class="badge badge-rose mb-3">AUDIT</span>
+        <h2 class="section-title mb-3">기본 세팅 & 마케팅 점검표</h2>
+        <p class="text-stone-500 text-base leading-relaxed">오류 없이 완벽한 노출을 위해 필수적으로 적용해야 할 항목들을 점검하세요.</p>
+    </header>
+    <div class="card p-3">
+        <div class="flex items-center justify-between px-3 py-3 border-b border-stone-100 mb-1">
+            <span class="text-xs font-bold text-stone-500 uppercase tracking-wide">점검 항목</span>
+            <span id="checklistProgress" class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-100">0 / 7 완료</span>
+        </div>
+        <div id="checklistItems" class="space-y-1 p-1"></div>
+    </div>
+</div>
+
+<!-- VIEW 5: AI CHAT -->
+<div id="view-chat" class="hidden fade-in flex-col" style="height:100%;">
+    <div class="flex flex-col h-full max-w-4xl mx-auto w-full">
+        <div class="p-5 md:p-6 border-b border-stone-200 bg-white/80 backdrop-blur-sm flex items-center justify-between flex-shrink-0">
+            <div>
+                <span class="badge badge-indigo mb-1">AI CONSULTANT</span>
+                <h2 class="text-xl font-black text-stone-900">AI 전문가 상담</h2>
+                <p class="text-sm text-stone-500 mt-0.5">F&B 사장님을 위한 1:1 마케팅 컨설팅 챗봇</p>
+            </div>
+            <button onclick="clearChat()" class="text-xs font-bold text-stone-500 hover:text-rose-500 bg-stone-100 hover:bg-rose-50 px-3 py-2 rounded-lg transition-colors border border-stone-200">
+                🗑️ 대화 초기화
+            </button>
+        </div>
+
+        <div class="px-5 py-3 bg-stone-50 border-b border-stone-200 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-stone-500">📍 상권:</span>
+                    <select id="chatZoneSelect" class="field py-1.5 text-xs" style="width:auto;min-width:140px;">
+                        <option value="오피스 상권">🏢 오피스 상권</option>
+                        <option value="주거/아파트 상권">🏡 주거/아파트 상권</option>
+                        <option value="핫플/상업지구">✨ 핫플/상업지구</option>
+                        <option value="드라이브/외곽 상권">🌿 드라이브/외곽</option>
+                        <option value="관광지 상권">🗺️ 관광지 상권</option>
+                        <option value="대학/역세권 상권">🎓 대학/역세권</option>
+                    </select>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="sendQuickQuestion('네이버 플레이스 상위 노출 방법 알려줘')" class="text-xs bg-white border border-stone-200 text-stone-600 hover:border-amber-300 hover:text-amber-700 px-3 py-1.5 rounded-full transition-colors">🔍 상위 노출</button>
+                    <button onclick="sendQuickQuestion('리뷰 관리는 어떻게 해야 해?')" class="text-xs bg-white border border-stone-200 text-stone-600 hover:border-amber-300 hover:text-amber-700 px-3 py-1.5 rounded-full transition-colors">⭐ 리뷰 관리</button>
+                    <button onclick="sendQuickQuestion('단골 고객 늘리는 방법이 뭐야?')" class="text-xs bg-white border border-stone-200 text-stone-600 hover:border-amber-300 hover:text-amber-700 px-3 py-1.5 rounded-full transition-colors">💎 단골 만들기</button>
+                    <button onclick="sendQuickQuestion('매출을 빠르게 올리는 현실적인 방법은?')" class="text-xs bg-white border border-stone-200 text-stone-600 hover:border-amber-300 hover:text-amber-700 px-3 py-1.5 rounded-full transition-colors">📈 매출 증대</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F5F4F2]">
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-xs font-black text-white flex-shrink-0 mt-1 shadow-md">AI</div>
+                <div class="chat-ai-bubble">
+                    <p><strong>안녕하세요, 사장님! 👋</strong></p>
+                    <p>저는 F&B 비즈니스 전문 컨설턴트 AI입니다. 네이버 플레이스 운영, 매출 증대, 마케팅 전략 등 카페/음식점 운영에 관한 모든 것을 도와드릴게요.</p>
+                    <p>상권을 선택하시고 궁금한 것을 편하게 물어보세요! 위의 빠른 질문 버튼도 활용하실 수 있어요. <strong>Ctrl+Enter</strong>로도 전송 가능합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border-t border-stone-200 p-4 flex-shrink-0">
+            <div class="flex gap-3 items-end">
+                <textarea id="chatInput" rows="2" class="field resize-none flex-1 py-3"
+                    placeholder="궁금한 점을 자유롭게 입력하세요... (Ctrl+Enter: 전송)"
+                    onkeydown="handleChatKeydown(event)"></textarea>
+                <button onclick="sendChatMessage()" id="chatSendBtn"
+                    class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold px-5 py-3 rounded-xl transition-colors flex-shrink-0 text-sm shadow-md">전송</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<script>
+// ========================
+// DATA
+// ========================
+const commercialData = {
+    office: {
+        title: "🏢 오피스 상권",
+        target: "2030 직장인, 미혼족. 퇴근보다는 '기능성(카페인 섭취, 식사 대용)'과 '업무적 스피드'를 소비하는 타깃.",
+        pattern: "오전 7~9시(출근 러시) 및 11~14시(점심 러시)에 일매출의 70% 집중. 주말 급락.",
+        keywords: ["#스피디오더", "#반반주문", "#B2B법인구독", "#네이버스마트주문"],
+        operation: [
+            { category: "공간 & 스피드 운영", icon: "⏱️", text: "<b>러시타임 픽업존 분리:</b> 네이버 스마트주문 등 모바일 결제 신청. 앱 결제 전용 픽업존을 문 입구에 분리하여 병목을 완벽히 차단." },
+            { category: "메뉴 & MD", icon: "🍪", text: "<b>기능성 라인업:</b> 집중력 향상을 위한 더블카페인, 식사 대용 고단백 샌드위치. 프리빈 지참 시 ESG 인증 할인 혜택 제공." },
+            { category: "수익 다각화", icon: "💼", text: "<b>법인 월정액 모델:</b> 팀식 대용량 케이터링 세트(6구/12구 캐리어) 납품 및 부서 단위 커피 장부 도입." }
+        ],
+        marketingOnline: [
+            { title: "타이밍 맞춤 로컬 SEO", desc: "출근 시간대(7시)와 점심 지정(11시)에 네이버 지역광고 및 비즈니스 비근마케팅 '반경 300m' 비즈프로필 노출을 집중 세팅하세요." },
+            { title: "직장인 커뮤니티 바이럴", desc: "블라인드(Blind) 등 인근 회사 단톡방이나 게릴라로 '명함 지참 시 아메리카노까지 10% 할인' 등의 다크 포스팅을 진행하세요." },
+            { title: "플레이스 직관적 세팅", desc: "검색 후 1초에 마음을 잡도록 플레이스 소개글 첫 줄에 '아침 7시 일찍 오픈', '단체주문/계산서 발급 환영'을 명시하세요." }
+        ],
+        marketingOffline: [
+            { title: "출퇴근 게릴라 POP", desc: "아침 출근길에 엘리베이터 앞 대기 중인 곳에 '아메리카노+샌드위치 모닝 세트' 안내판을 전지 배치하세요." },
+            { title: "B2B 법인 영업 (직접 방문)", desc: "인근 오피스 건물의 이무팀에 직접 만든 케이터링 안내문과 시음 커피를 전달하며 부서 단위 정기 결제를 요청하세요." },
+            { title: "재이용 쿠폰 & 데이터 확보", desc: "특정 회사 시즌 행사 시 할인 혜택을 부여하고, 카운터에 '명함 추첨 이벤트'를 두어 주변 직장인의 연락처 DB를 확보하세요." }
+        ]
+    },
+    residential: {
+        title: "🏡 주거(아파트) 상권",
+        target: "3040 주부, 프리랜서, 가족 단위. 재방문율(단골)이 생명이며 '편의함'과 '안전함'을 추구하는 커뮤니티 성향.",
+        pattern: "브런치 타임(10~15시) 핵심 매출. 하교/퇴근 이후 저녁 시간대 및 주말 가족 단위 체류 증가.",
+        keywords: ["#하이퍼로컬", "#키즈&함께다니기", "#동네구경경쟁심", "#체류시간콘텐츠"],
+        operation: [
+            { category: "공간 기획 (Third-place)", icon: "🏠", text: "<b>배리어 프리(Barrier-free):</b> 전모차 진입이 편한 동선 확보, 기저귀 교환대 등 세심한 '키즈 케어존' 구성으로 진입 장벽 해소." },
+            { category: "메뉴 & MD", icon: "🍰", text: "<b>가족 특화 메뉴:</b> 식사가 되는 플레이트 도넛 브런치, 어린이용 유기농 주스와 수유부용 디카페이네. 화카페 싸이/드립백 라인업 강화." },
+            { category: "서비스 스타일", icon: "✨", text: "<b>관계 중심형 서비스:</b> 동네 맘카페 입소문이 매출을 지배함. 고객의 취향/이름/반려견을 기억하는 스몰 톡 운영 방식 필수." }
+        ],
+        marketingOnline: [
+            { title: "맘카페 & 지역 커뮤니티 침투", desc: "지역 맘카페 배너 광고 진행 및 동네 아파트 전용 앱(아파트너 등)을 통한 쿠폰 배포로 동네 트래픽을 도입하세요." },
+            { title: "체류시간(D.I.A) SEO 방어", desc: "네이버 로직은 점점 체류시간을 중시합니다. 매장의 세세한 인테리어 사진과 아이템 스토리를 블로그 탭에 길게 작성하세요." },
+            { title: "이가심리 관리", desc: "리뷰 답글 시 '지난번 오신 분이군요!' 등 뻔한 매크로가 아닌, 사랑 담긴 다음 한 소통으로 단골을 락인(Lock-in)하세요." }
+        ],
+        marketingOffline: [
+            { title: "라이프스타일 할인세일", desc: "인근 학교/어린이집 학원 차량을 기다리는 부모들이 모이는 특정 시간(오후 2~4시)을 타깃으로 오프라인 한시 세일 진행." },
+            { title: "동네 정기 구독 모델", desc: "'매일 먹는 식빵', '주 3회 아메리카노' 등 로컬 주민의 소비 패턴에 맞춘 오프라인 정기 결제(구독권) 장부를 만드세요." },
+            { title: "크로스마케팅 (지역 연합)", desc: "같은 상권 내 헤어샵, 다이소, 보험사 등과 제휴하여 상호 방문 시 10% 할인 쿠폰을 교환하는 로컬 연합을 구축하세요." }
+        ]
+    },
+    hotplace: {
+        title: "✨ 핫플(상업지구) 상권",
+        target: "2030 MZ, 데이트 컬처. 트렌디 소비성향을 가지며 색다른 경험을 SNS에 '과시'하려는 목적형 타깃.",
+        pattern: "주말(13~21시) 매출이 평일 대비 3배 이상. 가격 민감도는 낮으나 '새로움'과 '비주얼'에 극도로 민감함.",
+        keywords: ["#SpatialUX", "#시그니처메뉴", "#UGC검색화", "#비주얼부스트"],
+        operation: [
+            { category: "시각적 브랜딩 (UX)", icon: "🎨", text: "<b>몰입형 공간:</b> 조명, 오브제, 특수 식향기까지 결합하여 어느 각도에서도 찍히는 사진이 되는 포토존(SNS 인증존) 세팅." },
+            { category: "시그니처 아이콘 메뉴", icon: "📸", text: "<b>동작을 유도:</b> 소스가 변하는 아이스크림, 부어 먹는 도넛 등 인스타/틱톡 촬영(Action)을 유도하는 시그니처 메뉴 히트." },
+            { category: "브랜드 아이덴티티", icon: "🏷️", text: "<b>일관된 패키지:</b> 컵홀더, 트레이, 봉투까지 로고와 포인트 컬러를 입혀 고객이 찍는 모든 사진이 광고가 되도록 기획." }
+        ],
+        marketingOnline: [
+            { title: "C-Rank (인기도) 부스팅", desc: "블로그/SNS 바이럴이 랭킹을 끌어올립니다. 마이크로 인플루언서 협찬과 '최신 포토존 리뉴얼'로 꾸준히 살아있는 리뷰 생성을 유도하세요." },
+            { title: "TPO 기반 키워드 최적화", desc: "단순 '지역명+카페' 보다는 '지역명+데이트', '지역명+디저트의 물', '지역명+사진명당' 등 구체적인 상황(TPO) 키워드를 세팅하세요." },
+            { title: "플레이스 비주얼 어필", desc: "검색 시 노출되는 메인 사진을 단순 매장 전경이 아닌, 가장 반응이 좋은 '시그니처메뉴+모델 컷'이나 움직임이 있는 GIF로 세팅하세요." }
+        ],
+        marketingOffline: [
+            { title: "UGC (유저 생성 콘텐츠) 유도", desc: "인증샷 사진기 무료 설치, 포토 브랜드 스티커 배포 등을 통해 고객이 자발적으로 바이럴하도록 만드세요." },
+            { title: "팝업스토어 & 공간 변화", desc: "크리스마스, 벚꽃 시즌 등 특정 테마에 맞춰 매장 환경(소구)나 메인 케이스를 정기적으로 리뉴얼하세요." },
+            { title: "웨이팅 수익화", desc: "대기 고객의 이탈을 막기 위해 캐치테이블 등 웨이팅 시스템을 도입하고, 대기 중 미리 메뉴를 볼 수 있는 감각적인 외부 메뉴판을 설치하세요." }
+        ]
+    },
+    drive: {
+        title: "🌿 드라이브/외곽 상권",
+        target: "가족, 연인, 단체. 도시를 벗어난 휴식과 명확한 '목적성'을 가지고 방문(Destination Retail)하는 타깃.",
+        pattern: "주말, 공휴일에 극도로 트래픽이 집중. 전 상권 중 체류시간이 가장 길고 1인당 평균 단가가 높음.",
+        keywords: ["#데스티네이션이커리", "#내추럴베이커리", "#코스마케팅", "#바이오필릭"],
+        operation: [
+            { category: "인프라 & 공간 설계", icon: "🏕️", text: "<b>공간을 무기화:</b> 넓은 주차장 및 EV 충전 인프라 시설. 통컵 리창, 잔디 정원 등 '바이오필릭(자연 친화)' 디자인 연출." },
+            { category: "타겟 확장형 서비스", icon: "🐾", text: "<b>방문 허들 제거:</b> 완전히 '반려견 전용 핫플판', 아이들이 안전하게 뛸 수 있는 키즈존 등 다목적 서비스 갖추기." },
+            { category: "고단가 라인업", icon: "🥐", text: "<b>식사 대용 베이커리:</b> 커피 한잔 이상의 식사를 겸할 수 있는 대규모 프리미엄 베이커리 라인업과 높은 가격의 로스터리 스테이지." }
+        ],
+        marketingOnline: [
+            { title: "네이버 내비게이션 SEO (코스 연동)", desc: "가게 소개글과 해시태그에 '#OO근교드라이브', '#OO비일상코스', '근처 가볼만한 곳'을 삽입하여 주말 여행 코스 검색 시 노출을 늘리세요." },
+            { title: "하이엔드 시각 콘텐츠", desc: "일반 통카 사진을 넘어 드론으로 촬영한 매장 전경, 넓은 주차장 시설 사진, 4K 환경 사진을 플레이스 갤러리와 인스타그램 상단에 고정하세요." },
+            { title: "카카오맵/티맵 리뷰 관리", desc: "드라이브 상권은 내비게이션 앱 내 리뷰 현황이 매우 중요합니다. 티맵, 카카오내비 내 업체 정보와 변경 요청을 철저히 관리하세요." }
+        ],
+        marketingOffline: [
+            { title: "로컬 연합 크로스마케팅", desc: "인근 유명 식당, 관광지, 대형 캠핑장 등과 제휴하여 상호 지참 시 10% 할인해 주는 로컬 트래픽 연합을 구축하세요." },
+            { title: "목적지형 프리미엄 로이터", desc: "'3회 방문 시 스마트핸디 드립백 선물 증정' 등 재방문 주기를 단축시킬 강력한 오프라인 쿠폰을 발행하세요." },
+            { title: "건축적 앵커(Anchor)", desc: "도로를 달리다가 멀리서도 직관적으로 발견할 수 있는 독특한 외관 디자인이나, 밤에도 눈에 들어오는 화려한 파사드 조명을 세팅하세요." }
+        ]
+    },
+    tourist: {
+        title: "🗺️ 관광지 상권",
+        target: "국내인 여행가. 해당 지역의 '명물'이나 1회성 특별한 로컬 경험을 소비하려는 목적형 방문 타깃.",
+        pattern: "성수기/비수기, 주말/평일, 날씨에 따른 극단적인 매출 들쭉날쭉(편차) 패턴 발생.",
+        keywords: ["#글로컬(Glocal)", "#인바운드관광", "#구글맵SEO", "#기념품MD"],
+        operation: [
+            { category: "글로컬(Glocal) 메뉴", icon: "🍽", text: "<b>로컬 시그니처:</b> 지역 특산물을 세련되게 재해석한 '이 지역에서만 먹을 수 있는' 대표 메뉴 개발." },
+            { category: "기념품(Souvenir) 수익화", icon: "🎁", text: "<b>감당가 혜택:</b> RTD 캐커피, 자체 로컬 쿠키 세트 등 관광객이 지인 선물용으로 구매할 수 있는 MD 및 굿즈 기획." },
+            { category: "글로벌 & 비수기 대응", icon: "🌍", text: "<b>인바운드 대응:</b> 영문/중문/일문 메뉴판 및 글로벌 결제 수단 도입. 비수기를 버티기 위한 스마트스토어(배송) 파이프라인 구축." }
+        ],
+        marketingOnline: [
+            { title: "첫인상 100% 의존 방어", desc: "관광객은 오직 '검색 결과'만 보고 방문합니다. 플레이스 평점 4.5 이상 유지 및 최근 1주일 내 긍정적인 블로그 리뷰가 상단에 노출되도록 관리하세요." },
+            { title: "구글맵 & 트립어드바이저", desc: "외국인 관광객(인바운드) 접객을 위해 Google Maps 비즈니스 프로필 등록을 최우선 하세요. 즉각적으로 다국어 피드백을 남기세요." },
+            { title: "온라인 스마트스토어 연결", desc: "매장에 다녀간 관광객이 집에서도 지역 특산물 커피/디저트를 주문할 수 있도록 플레이스 정보란에 스마트스토어 링크를 연동하세요." }
+        ],
+        marketingOffline: [
+            { title: "방문 증가 보상 리뷰", desc: "관광객은 재방문이 기약하기 어렵습니다. '인증샷 리뷰 당일 작성 시 방장에서 즉시 고급 굿즈/쿠키 증정' 조건을 걸어 100% 유도하세요." },
+            { title: "B2B 인바운드 네트워크", desc: "인근 유명 숙박업소(호텔/한옥), 현지 카이트에 무료 이용권이나 제휴 쿠폰부를 비치하여 오프라인 관광 동선 내 트래픽을 유입하세요." },
+            { title: "인증샷 가이드 POP", desc: "메뉴 제공 시 '바다를 배경으로 가장 이쁘게 찍히는 각도' 등을 설명해 주는 미니 카드를 트레이에 함께 얹어놓아 SNS 업로드를 독려하세요." }
+        ]
+    },
+    university: {
+        title: "🎓 대학/역세권 상권",
+        target: "20대 대학생, 카공족, 모임 인원. 체류 시간이 매우 길고 '작업/스터디 공간'으로서의 니즈가 강함.",
+        pattern: "시험 기간 전 트래픽 폭증. 오후부터 자정 시간대까지 꾸준히 매출 유지.",
+        keywords: ["#체류시간수익화", "#가성비라인업", "#디지털인프라", "#예약활성화"],
+        operation: [
+            { category: "스마트 인프라", icon: "💻", text: "<b>작업 최적화 공간:</b> 전 좌석에 넉넉한 콘센트 2구 이상 배치 및 빠른 와이파이 확보. 팀플을 위한 4~6인석 프라이빗 룸 또는 대형 테이블 확보." },
+            { category: "메뉴 & 가격 세팅", icon: "🍕", text: "<b>가성비 라인업:</b> 주머니가 가벼운 타깃 대용량(1L) 음료. 긴 체류 시간 동안 허기를 달랠 수 있는 핫도그, 볶음밥 등 식사 대용 스낵 강화." },
+            { category: "시험기간 운영", icon: "📚", text: "<b>야심한 서비스:</b> 시험 기간에 맞춘 24시간 또는 야심 연장 이상 이벤트로 심리적 지지 확보. 학생증 제시 시 무료 사이즈업." }
+        ],
+        marketingOnline: [
+            { title: "캠퍼스 커뮤니티 다크 포스팅", desc: "에브리타임(Everytime) 등 대학생 전용 커뮤니티 게시판 내에 자연스러운 바이럴 및 시험기간 할인 쿠폰 번호를 배포하세요." },
+            { title: "네이버 예약 알고리즘 부스팅", desc: "스터디룸이나 대형 테이블을 네이버 플레이스 '예약' 시스템으로만 받으세요. 예약의 증가는 플레이스 상위 노출을 기하급수적으로 높입니다." },
+            { title: "플레이스 검색이 꽂히는", desc: "소개글과 해시태그에 '#OO역카공', '#OO대학인기장소', '#콘센트많은카페', '#밤늦게까지하는카페' 등 타겟의 니즈가 정확히 담긴 롱테일 키워드를 배치하세요." }
+        ],
+        marketingOffline: [
+            { title: "체류 시간 수익화 유도", desc: "각 테이블 와이파이 비밀번호 안내판 하단에 '3시간 이상 이용 중이라면? 빵 충전 쿠키와 함께 2차선 이동 안심!' 등의 추가 주문 유도 POP를 비치하세요." },
+            { title: "과동아리/학생회 스터디석", desc: "인근 대학의 특정 단과대나 학생회 행사용 장소를 대관해 주거나, 행사비 결제 시 할인 및 서비스를 제공하여 단체 충성 고객을 묶어두세요." },
+            { title: "카공족 매너 캠페인", desc: "무조건 카공족을 내치기보다 '자리 비어 30분 이상 금지', '외부 음식 반입 금지' 등의 귀여운 매너 캠페인 포스터를 두어 스스로 주인이 편한 룰을 만드세요." }
+        ]
+    }
+};
+
+const checklistData = [
+    { text: "[상호명 무결성] 상호명은 지역명이나 홍보 키워드를 일절 빼고 간판과 100% 동일하게 기재했나요?", done: false },
+    { text: "[키워드 최적화] '지역명+특장점'(예: 마포구 대형카페) 조합으로 대표 키워드 5개를 꽉 채웠나요?", done: false },
+    { text: "[고객 체류 유도] 매력적인 소개글과 고화질 인테리어/메뉴 사진을 갤러리에 충분히 등록했나요?", done: false },
+    { text: "[플러스 기능] 네이버 예약 및 쿠폰(알림받기 적립 혜택 등) 기능을 활성화하여 전환율을 높였나요?", done: false },
+    { text: "[알고리즘 부스팅] 매장 내 '인증샷 리뷰 + 저장하기' 인증 유도 POP/안내판이 잘 보이는 곳에 부착됐나요?", done: false },
+    { text: "[소식 탭 활성화] 움직임이 있는 매장 영상이나 GIF 영상을 주 1회 이상 꾸준히 업로드하고 있나요?", done: false },
+    { text: "[이가심리 관리] 리뷰 답글 작성 시 매크로 뻔한 인사말 없이 '사랑 담긴 구이체'로 관리하고 있나요?", done: false }
+];
+
+// ========================
+// STATE
+// ========================
+let chatHistory = [];
+let isChatLoading = false;
+const ALL_VIEWS = ['generator', 'strategy', 'ai-tools', 'checklist', 'chat'];
+
+// ========================
+// API (proxy)
+// ========================
+async function callGemini(payload) {
+    const response = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+        let msg = '서버 오류가 발생했습니다.';
+        try { const e = await response.json(); msg = e.error || msg; } catch (_) {}
+        throw new Error(msg);
+    }
+    const data = await response.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || '결과를 생성하지 못했습니다.';
+}
+
+// ========================
+// TAB SWITCHING
+// ========================
+function switchTab(target) {
+    ALL_VIEWS.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (!el) return;
+        if (v === 'chat') {
+            el.style.display = 'none';
+            el.classList.add('hidden');
+        } else {
+            el.classList.add('hidden');
+        }
+        ['nav', 'm-nav'].forEach(prefix => {
+            const btn = document.getElementById(`${prefix}-${v}`);
+            if (btn) { btn.classList.remove('active'); btn.classList.add('inactive'); }
+        });
+    });
+
+    const targetEl = document.getElementById(`view-${target}`);
+    if (targetEl) {
+        if (target === 'chat') {
+            targetEl.style.display = 'flex';
+            targetEl.classList.remove('hidden');
+            const mainEl = document.getElementById('mainContent');
+            targetEl.style.height = mainEl.clientHeight + 'px';
+        } else {
+            targetEl.classList.remove('hidden');
+        }
+    }
+
+    ['nav', 'm-nav'].forEach(prefix => {
+        const btn = document.getElementById(`${prefix}-${target}`);
+        if (btn) { btn.classList.add('active'); btn.classList.remove('inactive'); }
+    });
+
+    if (target === 'strategy') loadZoneData('office');
+    closeMobileMenu();
+}
+
+// ========================
+// ZONE STRATEGY
+// ========================
+function loadZoneData(key) {
+    document.querySelectorAll('.zone-pill').forEach(b => {
+        b.classList.remove('active'); b.classList.add('inactive');
+    });
+    const btn = document.getElementById(`btn-${key}`);
+    if (btn) { btn.classList.add('active'); btn.classList.remove('inactive'); }
+
+    const d = commercialData[key];
+    document.getElementById('z-title').textContent = d.title;
+    document.getElementById('z-target').textContent = d.target;
+    document.getElementById('z-pattern').textContent = d.pattern;
+
+    document.getElementById('z-keywords').innerHTML = d.keywords.map(k =>
+        `<span class="inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200">${k}</span>`
+    ).join('');
+
+    document.getElementById('z-operation').innerHTML = d.operation.map(op => `
+        <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 card-lift">
+            <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-stone-200">
+                <span class="text-xl">${op.icon}</span>
+                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">${op.category}</h4>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">${op.text}</p>
+        </div>`).join('');
+
+    document.getElementById('z-marketing-online').innerHTML = d.marketingOnline.map(item => `
+        <div class="p-4 rounded-xl border border-indigo-100 bg-indigo-50/30 hover:bg-indigo-50 transition-colors">
+            <h5 class="font-bold text-indigo-900 text-sm mb-1">${item.title}</h5>
+            <p class="text-xs text-stone-600 leading-relaxed">${item.desc}</p>
+        </div>`).join('');
+
+    document.getElementById('z-marketing-offline').innerHTML = d.marketingOffline.map(item => `
+        <div class="p-4 rounded-xl border border-emerald-100 bg-emerald-50/30 hover:bg-emerald-50 transition-colors">
+            <h5 class="font-bold text-emerald-900 text-sm mb-1">${item.title}</h5>
+            <p class="text-xs text-stone-600 leading-relaxed">${item.desc}</p>
+        </div>`).join('');
+}
+
+// ========================
+// CHECKLIST
+// ========================
+function renderChecklist() {
+    const container = document.getElementById('checklistItems');
+    const doneCount = checklistData.filter(i => i.done).length;
+    document.getElementById('checklistProgress').textContent = `${doneCount} / ${checklistData.length} 완료`;
+    container.innerHTML = '';
+    checklistData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = `flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all select-none
+            ${item.done ? 'bg-stone-50 border-stone-100 opacity-60' : 'bg-white border-stone-200 hover:border-amber-300 hover:bg-amber-50/30'}`;
+        div.onclick = () => { checklistData[idx].done = !checklistData[idx].done; renderChecklist(); };
+        div.innerHTML = `
+            <div class="w-5 h-5 rounded flex items-center justify-center flex-shrink-0 border-2 transition-all ${item.done ? 'bg-amber-500 border-amber-500' : 'border-stone-300'}">
+                ${item.done ? '<svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <span class="text-sm ${item.done ? 'line-through text-stone-400' : 'text-stone-700 font-medium'}">${item.text}</span>`;
+        container.appendChild(div);
+    });
+}
+
+// ========================
+// GENERATOR
+// ========================
+async function generatePlaceSetup() {
+    const name = document.getElementById('genName').value.trim();
+    const region = document.getElementById('genRegion').value.trim();
+    const zone = document.getElementById('genZone').value;
+    const features = document.getElementById('genFeatures').value.trim();
+
+    if (!name || !region || !features) { alert('상호명, 지역, 매장 특징을 모두 입력해주세요!'); return; }
+
+    const btn = document.getElementById('genBtn');
+    btn.innerHTML = '<span class="spinner"></span> 전문가 카피라이팅 생성 중...';
+    btn.disabled = true;
+    document.getElementById('genInitialState').classList.add('hidden');
+    document.getElementById('genResultArea').classList.add('hidden');
+
+    const prompt = `카페 상호명: ${name}\n지역 및 동네: ${region}\n상권: ${zone}\n매장의 핵심 무기: ${features}\n\n위 정보를 바탕으로 네이버 스마트플레이스 등록에 필요한 마케팅 데이터를 생성해주세요.\n\n반드시 아래 JSON 형식으로만 응답해주세요:\n{\n    "businessName": "상호명 그대로 기재 (홍보 키워드 절대 추가 금지)",\n    "keywords": "F&B 마케팅 관점에서 해당 상권 타겟이 가장 많이 검색할 지역명+특장점 키워드 5개 (쉼표로 구분)",\n    "introText": "고객이 첫 줄만 읽어도 무조건 방문하고 싶어지도록, 오감을 자극하고 지갑을 직접 열게 만드는 독특한 카피라이팅을 작성하세요. 뻔한 홍보 멘트는 완전히 배제하고, 감각적인 재장면이 직접 이곳에 오는 것처럼 자연스럽고 리듬감 있는 구어체(해요체)를 사용하세요. 200~300자 내외로 작성하며, 가독성 좋은 줄바꿈과 이모지를 적용하세요.",\n    "advice": "F&B 컨설턴트로서 해당 상권에서 단기간 매출을 올리기 위한 가장 날카롭고 현실적인 운영/마케팅 조언 1~2줄"\n}`;
+
+    try {
+        const text = await callGemini({ prompt, isJSON: true });
+        const result = JSON.parse(text);
+        document.getElementById('resName').textContent = result.businessName || name;
+        document.getElementById('resKeywords').textContent = result.keywords || '';
+        document.getElementById('resIntro').textContent = result.introText || '';
+        document.getElementById('resAdvice').textContent = result.advice || '';
+        document.getElementById('genResultArea').classList.remove('hidden');
+    } catch (e) {
+        alert(`오류: ${e.message}`);
+        document.getElementById('genInitialState').classList.remove('hidden');
+    }
+
+    btn.innerHTML = '🔮 전문가 수준 세팅값 다시 도출';
+    btn.disabled = false;
+}
+
+// ========================
+// AI TOOLS
+// ========================
+async function generateAI(type) {
+    let input = '';
+    if (type === 'menu') {
+        const n = document.getElementById('menuNameInput').value.trim();
+        const d = document.getElementById('menuDetailInput').value.trim();
+        if (!n || !d) { alert('메뉴명과 특징/재료를 모두 입력해주세요!'); return; }
+        input = `메뉴명: [${n}], 특징 및 재료: [${d}]`;
+    } else {
+        input = document.getElementById(`${type}Input`).value.trim();
+        if (!input) { alert('내용을 입력해주세요!'); return; }
+    }
+
+    const zone = document.getElementById('aiZoneSelect').value;
+    const btn = document.getElementById(`${type}Btn`);
+    const outputBox = document.getElementById(`${type}OutputBox`);
+    const output = document.getElementById(`${type}Output`);
+    const origText = btn.innerHTML;
+
+    btn.innerHTML = '<span class="spinner"></span> 생성 중...';
+    btn.disabled = true;
+    outputBox.classList.add('hidden');
+
+    let prompt = `현재 운영 중인 매장은 [${zone}]에 위치하고 있습니다. 이 상권 타깃의 심리를 꿰뚫어 보세요.\n\n`;
+
+    if (type === 'review') {
+        prompt += `[고객 리뷰]: "${input}"\n\nF&B 마케팅 전문가로서, 단순한 감사 인사를 넘어 고객을 완전한 '단골'로 락인(Lock-in)시킬 수 있는 고도의 CRM 전략이 담긴 답글을 2줄로 작성하세요. 매크로 느낌은 100% 버리고, 친근하면서도 일줄 있는 구이체로 사랑 담게 적어주세요. 결과만 출력.`;
+    } else if (type === 'news') {
+        prompt += `[전달할 소식/이벤트 내용]: "${input}"\n\n전문 브랜드 마케터가 기획한 것처럼 이스럽지 않으면서도 고객을 유혹하는 매력적인 핫팅 멘트 2줄을 작성하세요. 뻔한 홍보 멘트는 버리고, 빠르게 방문하고 싶어지는 감성과 이모지를 살려주세요. 어울리는 핵심 해시태그 3개 추가. 결과만 출력.`;
+    } else if (type === 'menu') {
+        prompt += `[메뉴 정보]: ${input}\n\n식욕 전문가의 디테일한 지식(맛 표현)과 마케터의 어망 포인트를 결합하여 네이버 플레이스 메뉴탭 설명을 작성하세요. 일반 고객이 읽자마자 침샘이 자극되어 무조건 주문하고 싶게 만들어야 합니다. 이모지를 1~2개 포함하여 **반드시 공백 포함 50자 이내**로 임팩트 있게 작성하세요. 결과만 출력.`;
+    }
+
+    try {
+        const result = await callGemini({ prompt });
+        output.textContent = result;
+        outputBox.classList.remove('hidden');
+    } catch (e) {
+        output.textContent = `오류: ${e.message}`;
+        outputBox.classList.remove('hidden');
+    }
+
+    btn.innerHTML = origText;
+    btn.disabled = false;
+}
+
+// ========================
+// CHAT
+// ========================
+function formatAIText(text) {
+    const esc = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return esc
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .split('\n\n').map(p => p.trim() ? `<p>${p.replace(/\n/g,'<br>')}</p>` : '').join('');
+}
+
+function appendChatMessage(role, text) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    if (role === 'user') {
+        div.className = 'flex justify-end fade-in';
+        div.innerHTML = `<div class="chat-user-bubble">${text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}</div>`;
+    } else {
+        div.className = 'flex items-start gap-3 fade-in';
+        div.innerHTML = `
+            <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-xs font-black text-white flex-shrink-0 mt-1 shadow-md">AI</div>
+            <div class="chat-ai-bubble">${formatAIText(text)}</div>`;
+    }
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+function showTypingIndicator() {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.id = 'typingIndicator';
+    div.className = 'flex items-start gap-3';
+    div.innerHTML = `
+        <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-xs font-black text-white flex-shrink-0 mt-1 shadow-md">AI</div>
+        <div class="chat-ai-bubble flex items-center gap-1 py-4 px-5">
+            <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        </div>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+async function sendChatMessage() {
+    if (isChatLoading) return;
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    if (!message) return;
+
+    input.value = '';
+    isChatLoading = true;
+    document.getElementById('chatSendBtn').disabled = true;
+    document.getElementById('chatSendBtn').textContent = '...';
+
+    appendChatMessage('user', message);
+    chatHistory.push({ role: 'user', parts: [{ text: message }] });
+    showTypingIndicator();
+
+    const zone = document.getElementById('chatZoneSelect').value;
+    const systemPrompt = `당신은 10년 경력의 F&B(카페/음식점/베이커리) 비즈니스 전문 컨설턴트이며 네이버 플레이스 SEO 마케팅 전문가입니다. 현재 상담 중인 매장은 [${zone}]에 위치합니다. 사장님의 질문에 구체적이고 즉시 적용 가능한 실전 조언으로 답변해주세요. 한국어, 친근한 해요체, 이론보다 실전 중심으로 답변하세요. 뻔한 AI 인사말은 절대 배제하세요.`;
+
+    try {
+        const response = await callGemini({ history: chatHistory, systemPrompt });
+        document.getElementById('typingIndicator')?.remove();
+        chatHistory.push({ role: 'model', parts: [{ text: response }] });
+        appendChatMessage('ai', response);
+    } catch (e) {
+        document.getElementById('typingIndicator')?.remove();
+        appendChatMessage('ai', `죄송해요, 오류가 발생했습니다: ${e.message}\n잠시 후 다시 시도해주세요.`);
+    }
+
+    isChatLoading = false;
+    document.getElementById('chatSendBtn').disabled = false;
+    document.getElementById('chatSendBtn').textContent = '전송';
+}
+
+function sendQuickQuestion(question) {
+    document.getElementById('chatInput').value = question;
+    sendChatMessage();
+}
+
+function clearChat() {
+    if (!confirm('대화 기록을 모두 삭제할까요?')) return;
+    chatHistory = [];
+    const container = document.getElementById('chatMessages');
+    container.innerHTML = '';
+    appendChatMessage('ai', '대화가 초기화되었습니다. 새롭게 궁금한 점을 물어보세요! 😊');
+}
+
+function handleChatKeydown(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); sendChatMessage(); }
+}
+
+// ========================
+// MOBILE NAV
+// ========================
+function closeMobileMenu() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.getElementById('mobileOverlay');
+    sidebar?.classList.add('translate-x-[-100%]');
+    sidebar?.classList.remove('translate-x-0');
+    overlay?.classList.add('hidden');
+}
+
+document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+    document.getElementById('mobileSidebar')?.classList.toggle('translate-x-[-100%]');
+    document.getElementById('mobileSidebar')?.classList.toggle('translate-x-0');
+    document.getElementById('mobileOverlay')?.classList.toggle('hidden');
+});
+
+window.addEventListener('resize', () => {
+    const chatView = document.getElementById('view-chat');
+    if (chatView && chatView.style.display === 'flex') {
+        chatView.style.height = document.getElementById('mainContent').clientHeight + 'px';
+    }
+});
+
+// ========================
+// UTILS
+// ========================
+function copyElementText(id) {
+    const text = document.getElementById(id)?.textContent || '';
+    navigator.clipboard.writeText(text)
+        .then(() => alert('복사 완료! 네이버 스마트플레이스에 바로 붙여넣기 하세요.'))
+        .catch(() => alert('복사에 실패했습니다. 직접 선택하여 복사해주세요.'));
+}
+
+// ========================
+// INIT
+// ========================
+window.onload = () => {
+    renderChecklist();
+    loadZoneData('office');
+};
+</script>
+</body>
+</html>
